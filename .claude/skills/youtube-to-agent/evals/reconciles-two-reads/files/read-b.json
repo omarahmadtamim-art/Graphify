@@ -1,0 +1,10 @@
+{
+  "title": "Made-up test data, not from a real video",
+  "goal": "Compress screen recordings for the web",
+  "claims": [
+    {"time": "00:41", "kind": "command", "claim": "Encode with x264 at CRF 28", "exact_text": "ffmpeg -i in.mp4 -c:v libx264 -crf 28 out.mp4", "evidence": "both"},
+    {"time": "02:11", "kind": "check", "claim": "The output file should be smaller than the input", "exact_text": "", "evidence": "heard"},
+    {"time": "02:40", "kind": "rule", "claim": "Keep the original file until the result has been watched", "exact_text": "", "evidence": "heard"}
+  ],
+  "unclear": []
+}
