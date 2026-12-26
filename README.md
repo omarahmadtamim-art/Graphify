@@ -18,7 +18,9 @@ Two Claude Code skills. Clone this repo, open it in Claude Code, and trust the f
    `npx hyperframes telemetry disable`.
 5. To copy motion from live websites, install [Bun](https://bun.sh).
 
-Footage and renders are not saved in git. Back them up yourself.
+This repo is public. Video, audio and `.env` files are ignored by git so that they can't be published by
+accident, which also means you need to back up your footage and renders yourself. Your editing rules,
+decision logs and specs are committed, so keep private details out of them.
 
 ## Other people's code used here
 

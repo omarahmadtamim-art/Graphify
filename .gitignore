@@ -1,11 +1,24 @@
 __pycache__/
-.env
 node_modules/
 .hyperframes/
 renders/
-video-studio/**/*.mp4
-video-studio/**/*.mov
-video-studio/**/*.webm
-video-studio/**/*.wav
-video-studio/**/*.mp3
-video-studio/**/*.m4a
+
+# This repo is public: never commit footage or audio, whatever the case of the file ending.
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[mM]4[vV]
+*.[mM][kK][vV]
+*.[aA][vV][iI]
+*.[wW][eE][bB][mM]
+*.[wW][aA][vV]
+*.[mM][pP]3
+*.[mM]4[aA]
+*.[aA][aA][cC]
+*.[fF][lL][aA][cC]
+*.[aA][iI][fF]
+*.[aA][iI][fF][fF]
+
+# Keys
+.env*
+.reanimate/
+watch-*/
