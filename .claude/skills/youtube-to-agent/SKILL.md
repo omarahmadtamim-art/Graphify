@@ -20,10 +20,15 @@ Use the `watch` skill (`/watch:watch`) with its local engine, so that this read 
 Write `read-a.md`: one claim per line with its timestamp, and whether it was seen, heard or
 both. Copy commands, code and settings exactly. Write "unclear" rather than guessing.
 
-If `watch` is missing, tell the user it installs with these commands, then a new session:
+This repo's `.claude/settings.json` turns `watch` on once the user trusts the folder. Elsewhere it
+installs with these commands, then a new session:
 
-    claude plugin marketplace add bradautomates/claude-video
+    claude plugin marketplace add bradautomates/claude-video#v0.3.2
     claude plugin install watch@claude-video
+
+YouTube usually refuses downloads from cloud machines ("Sign in to confirm you're not a bot"), so this
+read works best on the user's own computer. Don't work around the check. A video file the user
+provides works anywhere.
 
 If the skill or YouTube is unavailable, a timed transcript from another tool can stand in.
 Say so in the spec: a transcript supports only what was said, so what was shown on screen

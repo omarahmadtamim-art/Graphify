@@ -57,8 +57,15 @@ or the saved file. Take the motion only: the clip, music, logo and words belong 
        npx hyperframes measure curve ref.mp4 --start 2.9 --end 3.8 --roi x,y,w,h
 
    `curve` returns start, duration, overshoot and the closest GSAP ease. It needs one element on
-   a flat background. Over moving footage its numbers can't be trusted: go through single frames
-   with `measure frames --range` and note size or position on each.
+   a flat background. Over moving footage its numbers are wrong, so mask the element first. If it has
+   a solid colour, this turns it white on black, and `curve` can then measure `mask.mp4`:
+
+       ffmpeg -i ref.mp4 -vf "format=rgba,colorkey=0xFFD60A:0.04:0,alphaextract,negate,format=yuv420p" -an -crf 12 mask.mp4
+
+   Take the colour from a frame (`measure frames --at`). Try tolerances of 0.02, 0.04 and 0.06, look at
+   the masks, and use the one where the whole element is white and little else is. It should also have
+   the lowest `rmse` for `w` or `h`. If no tolerance gives a clean mask, step through single frames with
+   `measure frames --range` and note size or position on each.
 3. Rebuild it in a scratch project as a function in `move.js`, then render.
 4. Compare, fix the biggest difference, and repeat:
 
@@ -71,9 +78,8 @@ or the saved file. Take the motion only: the clip, music, logo and words belong 
 5. Show the user both side by side (`diff --sbs`). Save the move when they agree, with its numbers,
    source and any remaining difference in `MOVE.md`.
 
-For motion on a live website, use the `reanimate` skill, which films the page itself. It needs Bun:
-`npx skills add NiazMorshed2007/reanimate -g -a claude-code`. The npm package named `reanimate` is
-something else, so don't install that.
+For motion on a live website, use the `reanimate` skill in this repo, which films the page itself. It
+needs Bun (https://bun.sh). The npm package named `reanimate` is something else, so don't install that.
 
 ## Learn from each video
 
