@@ -1,2 +1,11 @@
 __pycache__/
 .env
+node_modules/
+.hyperframes/
+renders/
+video-studio/**/*.mp4
+video-studio/**/*.mov
+video-studio/**/*.webm
+video-studio/**/*.wav
+video-studio/**/*.mp3
+video-studio/**/*.m4a
