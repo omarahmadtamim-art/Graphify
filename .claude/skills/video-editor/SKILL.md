@@ -31,14 +31,18 @@ HyperFrames sends usage data by default. Tell the user, and run
 
 1. Read `RULES.md` and the names in `library/moves/`. A request in this chat beats a rule.
 2. `npx hyperframes init video-studio/projects/<slug> --video <take> --skip-skills`. This copies
-   the take, so the original is never touched. Add `--resolution portrait` for reels.
+   the take, so the original is never touched. Add `--resolution portrait` for reels. If
+   `ffprobe -show_streams` gives `color_space=unknown` for the take, its colours can shift slightly, so
+   compare a rendered frame with the take and tell the user if you see it.
 3. Find what to cut: silences with `npx hyperframes audio <take> --only silence`, and false starts,
    repeats and filler from the transcript that `init` makes (the first one is slow: it builds a
    local speech model). Leave about 0.1 s around speech so
    that words aren't clipped.
 4. Cut without re-encoding: one `<video>` clip per kept part, all from the same file, with
    `data-media-start` as the in-point.
-5. Add moves by copying `move.js` into the project's `assets/`. Use B-roll from the index only.
+5. Add moves by copying `move.js` into the project's `assets/`. Use B-roll from the index only. On a
+   1080x1920 video, keep captions where no app covers them: 120 to 888 px across and 288 to 840 px down.
+   Below that, down to 1248 px, stay left of 780 px. A caption centred on the frame breaks this.
 6. `npx hyperframes check`, fix every error, then `npx hyperframes preview`. The user can drag, trim,
    split and resize clips on its timeline. Read their changes with `npx hyperframes history` before
    editing again, so that you build on them.
