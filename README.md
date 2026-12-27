@@ -1,11 +1,23 @@
 # Graphify
 
-Two Claude Code skills. Clone this repo, open it in Claude Code, and trust the folder when asked.
+Claude Code skills and settings. Clone this repo, open it in Claude Code, and trust the folder when asked.
 
 | Ask for | Skill | What you get |
 |---|---|---|
 | "Make an agent from this video: `<YouTube link>`" | `youtube-to-agent` | Two independent reads of the tutorial, a spec that marks where they disagree, and an agent built from it |
 | "Edit this take" or "Learn the zoom at 0:03 in this reel" | `video-editor` | A finished MP4, or a move saved in `video-studio/library/` to use again |
+| "ICM this" or "Structure this folder for agents" | `icm-architect` | A project split into one folder per step, so Claude reads only what each step needs |
+
+## Settings that save usage
+
+- **Ponytail** steers Claude to the smallest change that works. On your computer it is on in every session:
+  say "stop ponytail" to turn it off, or `/ponytail lite` for a lighter version. Cloud sessions don't load
+  plugins from a repo, so there `CLAUDE.md` asks for the Ponytail skill on your Claude account, if you have it.
+- **Auto-compact** runs near 400,000 tokens, so long chats are summarised before they get expensive.
+  Change `autoCompactWindow` in `.claude/settings.json` to move it.
+- **Workers**: the main chat plans and checks, `builder` (Sonnet) builds, and `quick-task` (Haiku) does
+  small jobs. They live in `.claude/agents/`, and `CLAUDE.md` says when to use them. Pick Opus for the
+  main chat with `/model opus`.
 
 ## Set up your computer
 
@@ -28,4 +40,8 @@ decision logs and specs are committed, so keep private details out of them.
   `.claude/settings.json`, fixed at v0.3.2. Its `watch` skill may run shell commands without asking.
 - [reanimate](https://github.com/NiazMorshed2007/reanimate) (MIT) is copied into
   `.claude/skills/reanimate` from commit `3f7a55a`.
+- [Ponytail](https://github.com/DietrichGebert/ponytail) (MIT) is switched on in `.claude/settings.json`,
+  fixed at v5.4.0. Its hooks run by themselves at the start of each session and on each prompt.
+- [icm-architect](https://github.com/RinDig/icm-architect) (MIT) is copied into
+  `.claude/skills/icm-architect` from commit `8bc2f56`.
 - [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0) is downloaded by `npx` when used.

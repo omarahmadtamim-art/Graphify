@@ -1,4 +1,8 @@
 {
+  "enabledPlugins": {
+    "watch@claude-video": true,
+    "ponytail@ponytail": true
+  },
   "extraKnownMarketplaces": {
     "claude-video": {
       "source": {
@@ -6,9 +10,14 @@
         "repo": "bradautomates/claude-video",
         "ref": "v0.3.2"
       }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail",
+        "ref": "v5.4.0"
+      }
     }
   },
-  "enabledPlugins": {
-    "watch@claude-video": true
-  }
+  "autoCompactWindow": 400000
 }
