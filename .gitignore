@@ -22,3 +22,11 @@ renders/
 .env*
 .reanimate/
 watch-*/
+
+# Security scan results list ways to attack an app, so they stay private
+strix_runs/
+
+# Personal settings, and Ruflo's local memory
+.claude/settings.local.json
+.claude-flow/
+.swarm/

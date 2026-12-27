@@ -7,6 +7,8 @@ Claude Code skills and settings. Clone this repo, open it in Claude Code, and tr
 | "Make an agent from this video: `<YouTube link>`" | `youtube-to-agent` | Two independent reads of the tutorial, a spec that marks where they disagree, and an agent built from it |
 | "Edit this take" or "Learn the zoom at 0:03 in this reel" | `video-editor` | A finished MP4, or a move saved in `video-studio/library/` to use again |
 | "ICM this" or "Structure this folder for agents" | `icm-architect` | A project split into one folder per step, so Claude reads only what each step needs |
+| `/egm:egm-review <design file>` | Elephant Goldfish (`egm`) | A plan checked by fresh reviewers who haven't seen your chat, before any code is written |
+| "Security-test my app" | `penetration-testing-with-strix` | Proven security holes and how to fix them. Needs Strix, below. Only test apps you own |
 
 ## Settings that save usage
 
@@ -34,6 +36,17 @@ This repo is public. Video, audio and `.env` files are ignored by git so that th
 accident, which also means you need to back up your footage and renders yourself. Your editing rules,
 decision logs and specs are committed, so keep private details out of them.
 
+## Optional tools for your computer
+
+These don't run from the repo. Install one with `scripts/install-tools.sh <name>`, or several by listing them:
+
+| Name | What it does | Before you use it |
+|---|---|---|
+| `agent-reach` | Lets Claude read Reddit, X, LinkedIn, YouTube and more | Needs [uv](https://docs.astral.sh/uv/). You log in to some sites yourself, and a site may object to automated reading |
+| `strix` | Attacks your own app to find security holes | Needs uv, Docker and an AI key, which costs money per scan. Sends usage data unless `STRIX_TELEMETRY=0` |
+| `freellmapi` | Pools free AI models behind one address | You add free keys from each provider. Weaker than Claude, and your prompts go to those providers |
+| `ruflo` | Runs teams of agents | Takes about 1.9 GB and can use far more of your Claude limit. Its hooks run on every command and edit. Installed for this folder on your computer only |
+
 ## Other people's code used here
 
 - [claude-video](https://github.com/bradautomates/claude-video) (MIT) is switched on in
@@ -44,4 +57,10 @@ decision logs and specs are committed, so keep private details out of them.
   fixed at v5.4.0. Its hooks run by themselves at the start of each session and on each prompt.
 - [icm-architect](https://github.com/RinDig/icm-architect) (MIT) is copied into
   `.claude/skills/icm-architect` from commit `8bc2f56`.
+- [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (Apache 2.0) is switched on in
+  `.claude/settings.json`, fixed at v0.2.0.
+- Two [Strix](https://github.com/usestrix/strix) skills (Apache 2.0) are copied into `.claude/skills` from v1.8.1.
+- `scripts/install-tools.sh` downloads [Agent Reach](https://github.com/Panniantong/Agent-Reach),
+  [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) and [Ruflo](https://github.com/ruvnet/ruflo)
+  (all MIT), and Strix, at fixed versions.
 - [HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0) is downloaded by `npx` when used.

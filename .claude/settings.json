@@ -1,7 +1,8 @@
 {
   "enabledPlugins": {
     "watch@claude-video": true,
-    "ponytail@ponytail": true
+    "ponytail@ponytail": true,
+    "egm@egm": true
   },
   "extraKnownMarketplaces": {
     "claude-video": {
@@ -16,6 +17,13 @@
         "source": "github",
         "repo": "DietrichGebert/ponytail",
         "ref": "v5.4.0"
+      }
+    },
+    "egm": {
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model",
+        "ref": "v0.2.0"
       }
     }
   },
