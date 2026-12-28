@@ -9,6 +9,8 @@ Claude Code skills and settings. Clone this repo, open it in Claude Code, and tr
 | "ICM this" or "Structure this folder for agents" | `icm-architect` | A project split into one folder per step, so Claude reads only what each step needs |
 | `/egm:egm-review <design file>` | Elephant Goldfish (`egm`) | A plan checked by fresh reviewers who haven't seen your chat, before any code is written |
 | "Security-test my app" | `penetration-testing-with-strix` | Proven security holes and how to fix them. Needs Strix, below. Only test apps you own |
+| "Design a landing page for ..." | `frontend-design` | A page with its own look, planned and reviewed before it is built |
+| `/grill-me <your plan>` | `grill-me` | Rounds of questions, each with a suggested answer, until the plan has no gaps |
 
 ## Settings that save usage
 
@@ -60,6 +62,10 @@ These don't run from the repo. Install one with `scripts/install-tools.sh <name>
 - [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) (Apache 2.0) is switched on in
   `.claude/settings.json`, fixed at v0.2.0.
 - Two [Strix](https://github.com/usestrix/strix) skills (Apache 2.0) are copied into `.claude/skills` from v1.8.1.
+- [frontend-design](https://github.com/anthropics/skills) (Apache 2.0) is copied into `.claude/skills` from
+  commit `719bc4d`.
+- [grill-me and grilling](https://github.com/mattpocock/skills) (MIT) are copied into `.claude/skills` from
+  commit `a4351dd`. `grill-me` starts `grilling`, so keep both.
 - `scripts/install-tools.sh` downloads [Agent Reach](https://github.com/Panniantong/Agent-Reach),
   [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) and [Ruflo](https://github.com/ruvnet/ruflo)
   (all MIT), and Strix, at fixed versions.
