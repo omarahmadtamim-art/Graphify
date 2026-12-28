@@ -6,6 +6,8 @@ Claude Code skills and settings. Clone this repo, open it in Claude Code, and tr
 |---|---|---|
 | "Make an agent from this video: `<YouTube link>`" | `youtube-to-agent` | Two independent reads of the tutorial, a spec that marks where they disagree, and an agent built from it |
 | "Edit this take" or "Learn the zoom at 0:03 in this reel" | `video-editor` | A finished MP4, or a move saved in `video-studio/library/` to use again |
+| "Cut the pauses and make this vertical" | `ffmpeg-skill` | A quick edit in one step, checked for size, length and loudness |
+| "Add sound effects to this animation" | `sound-effects` | Free sounds timed to each move, over music you choose. For silent videos: it replaces the sound |
 | "ICM this" or "Structure this folder for agents" | `icm-architect` | A project split into one folder per step, so Claude reads only what each step needs |
 | `/egm:egm-review <design file>` | Elephant Goldfish (`egm`) | A plan checked by fresh reviewers who haven't seen your chat, before any code is written |
 | "Security-test my app" | `penetration-testing-with-strix` | Proven security holes and how to fix them. Needs Strix, below. Only test apps you own |
@@ -66,6 +68,11 @@ These don't run from the repo. Install one with `scripts/install-tools.sh <name>
   commit `719bc4d`.
 - [grill-me and grilling](https://github.com/mattpocock/skills) (MIT) are copied into `.claude/skills` from
   commit `a4351dd`. `grill-me` starts `grilling`, so keep both.
+- [ffmpeg-skill](https://github.com/kajisho5/ffmpeg-skill) (MIT) is copied into `.claude/skills` from v5.5.2, with
+  its version fixed and a note on captions. `npx` downloads the program the first time. For automatic captions
+  and removing "um"s, run `npx -y ffmpeg-skill@5.5.2 setup speech` once (250 MB).
+- [sound-effects](https://github.com/Barty-Bart/motion-graphics) (MIT) is copied into `.claude/skills` from commit
+  `3d83d98`, with a warning about speech. Its bundled sounds are CC0, listed in its `LICENSES.md`.
 - `scripts/install-tools.sh` downloads [Agent Reach](https://github.com/Panniantong/Agent-Reach),
   [FreeLLMAPI](https://github.com/tashfeenahmed/freellmapi) and [Ruflo](https://github.com/ruvnet/ruflo)
   (all MIT), and Strix, at fixed versions.

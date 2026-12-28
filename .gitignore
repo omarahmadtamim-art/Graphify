@@ -18,6 +18,9 @@ renders/
 *.[aA][iI][fF]
 *.[aA][iI][fF][fF]
 
+# Python tools the sound-effects skill installs
+.sound-effects/
+
 # Keys
 .env*
 .reanimate/
