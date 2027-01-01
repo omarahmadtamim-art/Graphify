@@ -10,6 +10,31 @@ Claude Code skills and settings. Clone this repo, open it in Claude Code, and tr
 | `/egm:egm-review <design file>` | Elephant Goldfish (`egm`) | A plan checked by fresh reviewers who haven't seen your chat, before any code is written |
 | "Security-test my app" | `penetration-testing-with-strix` | Proven security holes and how to fix them. Needs Strix, below. Only test apps you own |
 
+## Agents
+
+Ask in plain words and Claude picks one, or does a small job itself. To be sure of getting one, name it: "use the
+researcher to compare these laptops".
+
+| Agent | What to hand it |
+|---|---|
+| `doer` | Anything that doesn't fit the others, or a job that mixes several kinds of work |
+| `researcher` | Finding things out, with a link for each fact |
+| `writer` | Posts, emails, scripts and documents |
+| `organiser` | Email, files and admin in the apps you've connected to Claude |
+| `designer` | Web pages, slides and graphics |
+| `video-maker` | Edits, reels and clips, using the `video-editor` skill |
+| `analyst` | Spreadsheets, sums and charts |
+| `checker` | Testing finished work before you rely on it. It reports problems and doesn't fix them |
+| `builder` | Building code from a plan you've agreed |
+| `quick-task` | Small mechanical jobs |
+
+They finish the whole job without stopping for small questions. They hand back anything that sends, publishes,
+deletes or spends money, so you can say yes first. They can only reach apps and tools you've connected, and like
+Claude they won't help with something harmful.
+
+What they make for you goes in `outputs/`, which git ignores so that it can't be published by accident. In a cloud
+session that folder disappears with the session, so ask Claude to send you the file.
+
 ## Settings that save usage
 
 - **Ponytail** steers Claude to the smallest change that works. On your computer it is on in every session:
@@ -17,9 +42,10 @@ Claude Code skills and settings. Clone this repo, open it in Claude Code, and tr
   plugins from a repo, so there `CLAUDE.md` asks for the Ponytail skill on your Claude account, if you have it.
 - **Auto-compact** runs near 400,000 tokens, so long chats are summarised before they get expensive.
   Change `autoCompactWindow` in `.claude/settings.json` to move it.
-- **Workers**: the main chat plans and checks, `builder` (Sonnet) builds, and `quick-task` (Haiku) does
-  small jobs. They live in `.claude/agents/`, and `CLAUDE.md` says when to use them. Pick Opus for the
-  main chat with `/model opus`.
+- **Workers**: the main chat plans and checks, and the agents above do the work. Most run on Sonnet, and
+  `quick-task` runs on Haiku. `doer` and `checker` use the same model as your main chat, so they cost the most.
+  They live in `.claude/agents/`, and `CLAUDE.md` says when to use them. Pick Opus for the main chat with
+  `/model opus`.
 
 ## Set up your computer
 

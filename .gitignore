@@ -23,6 +23,9 @@ renders/
 .reanimate/
 watch-*/
 
+# Files the agents make for the user, which may be private
+outputs/
+
 # Security scan results list ways to attack an app, so they stay private
 strix_runs/
 
